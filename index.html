@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bangkok Kropper Barber | Bangkok, Thailand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:  #040505;
+      --dark:   #070909;
+      --dark2:  #0d1110;
+      --dark3:  #111615;
+      --green:  #2d7a5a;
+      --grn2:   #3a9e74;
+      --grn3:   #4dba8a;
+      --cream:  #f4f8f5;
+      --muted:  rgba(244,248,245,.3);
+      --mid:    rgba(244,248,245,.6);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--black); color: var(--cream); overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 300; display: flex; align-items: center; justify-content: space-between; padding: 26px 7%; background: rgba(4,5,5,.7); backdrop-filter: blur(10px); transition: all .4s; }
+    nav.scrolled { background: rgba(4,5,5,.98); padding: 16px 7%; border-bottom: 1px solid rgba(45,122,90,.1); }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; letter-spacing: 5px; text-transform: uppercase; }
+    .logo em { color: var(--green); font-style: italic; }
+    .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .3s; }
+    .nav-links a:hover { color: var(--grn2); }
+    .nav-cta { border: 1px solid rgba(45,122,90,.4) !important; color: var(--grn2) !important; padding: 11px 26px !important; }
+    .nav-cta:hover { background: var(--green) !important; color: var(--cream) !important; }
+    @media(max-width:800px){ .nav-links { display: none; } nav { padding: 20px 5%; } }
+
+    /* HERO */
+    .hero { height: 100vh; min-height: 720px; position: relative; display: flex; align-items: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=90') center 40%/cover no-repeat; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(4,5,5,.97) 0%, rgba(4,5,5,.85) 48%, rgba(4,5,5,.2) 100%); }
+    .hero-deco { position: absolute; right: 9%; top: 50%; transform: translateY(-50%); width: 1px; height: 50vh; background: linear-gradient(to bottom, transparent, rgba(45,122,90,.2), transparent); }
+    .hero-content { position: relative; z-index: 1; padding: 0 7%; max-width: 760px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 34px; animation: fadeUp .8s ease both; }
+    .hero-tag span { font-size: 8px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: var(--grn2); }
+    .hero-tag::before, .hero-tag::after { content: ''; height: 1px; background: rgba(45,122,90,.3); width: 36px; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 8vw, 104px); font-weight: 300; line-height: .88; animation: fadeUp .9s ease both .1s; }
+    .hero h1 .line1 { display: block; color: var(--cream); }
+    .hero h1 .line2 { display: block; color: var(--green); font-style: italic; font-size: .48em; letter-spacing: 8px; margin-top: 20px; }
+    .hero-sub { font-size: 12px; color: var(--muted); font-weight: 300; line-height: 2.1; margin: 28px 0 44px; max-width: 460px; animation: fadeUp .9s ease both .2s; }
+    .hero-meta { display: flex; align-items: center; gap: 28px; margin-bottom: 52px; animation: fadeUp .9s ease both .28s; flex-wrap: wrap; }
+    .hero-stars { color: var(--grn2); font-size: 16px; letter-spacing: 5px; }
+    .hero-sep { width: 1px; height: 24px; background: rgba(244,248,245,.1); }
+    .hero-stat { font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .hero-stat strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--cream); font-weight: 300; letter-spacing: 0; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .9s ease both .36s; }
+    .btn-green { display: inline-block; background: var(--green); color: var(--cream); text-decoration: none; padding: 17px 46px; font-size: 9px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; transition: all .3s; }
+    .btn-green:hover { background: var(--grn2); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(45,122,90,.35); }
+    .btn-ghost { display: inline-block; border: 1px solid rgba(244,248,245,.13); color: var(--cream); text-decoration: none; padding: 17px 46px; font-size: 9px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; transition: all .3s; }
+    .btn-ghost:hover { border-color: var(--green); color: var(--grn2); }
+
+    /* MARQUEE */
+    .marquee-wrap { overflow: hidden; padding: 13px 0; background: var(--dark2); border-top: 1px solid rgba(45,122,90,.06); border-bottom: 1px solid rgba(45,122,90,.06); }
+    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+    .marquee-track span { font-size: 9px; font-weight: 400; letter-spacing: 5px; text-transform: uppercase; color: var(--grn2); padding: 0 48px; white-space: nowrap; opacity: .55; }
+    .marquee-track span::before { content: '✦'; margin-right: 48px; opacity: .3; }
+
+    /* ABOUT */
+    .about { background: var(--dark); padding: 150px 7%; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; max-width: 1300px; margin: 0 auto; }
+    @media(max-width:900px){ .about-grid { grid-template-columns: 1fr; gap: 60px; } .about { padding: 90px 5%; } }
+    .eyebrow { font-size: 8px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; color: var(--grn2); margin-bottom: 20px; opacity: .8; }
+    .about h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5vw, 64px); font-weight: 300; line-height: 1; margin-bottom: 26px; }
+    .about h2 em { font-style: italic; color: var(--green); }
+    .about p { font-size: 12px; color: var(--muted); line-height: 2.3; font-weight: 300; margin-bottom: 14px; }
+    .green-line { width: 56px; height: 1px; background: linear-gradient(90deg, var(--green), transparent); margin: 32px 0; }
+    .about-img { position: relative; }
+    .about-img img { width: 100%; height: 600px; object-fit: cover; display: block; filter: brightness(.65) saturate(1.1); transition: filter .6s; }
+    @media(max-width:900px){ .about-img img { height: 360px; } }
+    .about-img:hover img { filter: brightness(.85) saturate(1.2); }
+    .about-frame { position: absolute; inset: 18px; border: 1px solid rgba(45,122,90,.18); pointer-events: none; }
+    .about-badge { position: absolute; bottom: -16px; right: -16px; background: var(--black); border: 1px solid rgba(45,122,90,.22); padding: 26px 32px; text-align: center; }
+    .about-badge .n { font-family: 'Cormorant Garamond', serif; font-size: 40px; color: var(--grn2); line-height: 1; }
+    .about-badge .l { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    @media(max-width:600px){ .about-badge,.about-frame { display: none; } }
+    .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(45,122,90,.07); margin-top: 40px; }
+    .perk { background: var(--dark2); padding: 26px 22px; transition: background .3s; }
+    .perk:hover { background: var(--dark3); }
+    .perk-icon { font-size: 24px; display: block; margin-bottom: 10px; }
+    .perk h4 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--cream); margin-bottom: 5px; }
+    .perk p { font-size: 10px; color: var(--muted); font-weight: 300; line-height: 1.8; }
+
+    /* SERVICES */
+    .services { background: var(--black); padding: 150px 7%; }
+    .sec-hdr { text-align: center; margin-bottom: 90px; }
+    .sec-hdr h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 6vw, 72px); font-weight: 300; }
+    .sec-hdr h2 em { font-style: italic; color: var(--green); }
+    .sec-hdr p { font-size: 11px; color: var(--muted); margin-top: 16px; letter-spacing: 1px; font-weight: 300; }
+    .srv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(45,122,90,.07); max-width: 1300px; margin: 0 auto; }
+    @media(max-width:900px){ .srv-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:560px){ .srv-grid { grid-template-columns: 1fr; } }
+    .srv { background: var(--dark2); padding: 58px 42px; position: relative; overflow: hidden; transition: all .4s; }
+    .srv::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--green), transparent); transform: scaleX(0); transition: transform .5s; }
+    .srv:hover { background: #0a1210; transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,.5); }
+    .srv:hover::after { transform: scaleX(1); }
+    .srv-n { font-family: 'Cormorant Garamond', serif; font-size: 76px; color: rgba(45,122,90,.04); position: absolute; top: 4px; right: 12px; line-height: 1; transition: color .4s; pointer-events: none; }
+    .srv:hover .srv-n { color: rgba(45,122,90,.09); }
+    .srv-icon { font-size: 30px; display: block; margin-bottom: 22px; }
+    .srv h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; margin-bottom: 6px; color: var(--cream); }
+    .srv-div { width: 22px; height: 1px; background: var(--green); opacity: .35; margin: 14px 0; }
+    .srv p { font-size: 11px; color: var(--muted); line-height: 2.1; font-weight: 300; }
+
+    /* GALLERY */
+    .gallery { background: var(--black); }
+    .gal-hdr { padding: 80px 7% 60px; text-align: center; }
+    .gal-hdr h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 5vw, 64px); font-weight: 300; }
+    .gal-hdr h2 em { font-style: italic; color: var(--green); }
+    .gal-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 270px 270px; gap: 3px; }
+    @media(max-width:900px){ .gal-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; } }
+    .gal-item { overflow: hidden; position: relative; }
+    @media(max-width:900px){ .gal-item { grid-column: span 1 !important; grid-row: span 1 !important; } }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.5) saturate(1.05); transition: transform .8s cubic-bezier(.25,.46,.45,.94), filter .5s; }
+    @media(max-width:900px){ .gal-item img { height: 190px; } }
+    .gal-item:hover img { transform: scale(1.08); filter: brightness(.82) saturate(1.2); }
+    .gal-ov { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 22px; background: linear-gradient(to top, rgba(4,5,5,.8) 0%, transparent 60%); }
+    .gal-lbl { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--grn2); opacity: 0; transform: translateY(10px); transition: all .4s; font-weight: 500; }
+    .gal-item:hover .gal-lbl { opacity: 1; transform: translateY(0); }
+    .g1 { grid-column: span 5; grid-row: span 2; }
+    .g2 { grid-column: span 4; }
+    .g3 { grid-column: span 3; }
+    .g4 { grid-column: span 3; }
+    .g5 { grid-column: span 4; }
+
+    /* REVIEWS */
+    .reviews { background: var(--dark); padding: 150px 7%; }
+    .rev-hdr { text-align: center; margin-bottom: 90px; }
+    .rev-hdr h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 5.5vw, 70px); font-weight: 300; }
+    .rev-hdr h2 em { font-style: italic; color: var(--green); }
+    .rev-hdr .big { font-family: 'Cormorant Garamond', serif; font-size: 86px; color: var(--grn2); line-height: 1; margin: 20px 0 8px; }
+    .rev-hdr .stars { color: var(--grn2); font-size: 22px; letter-spacing: 6px; }
+    .rev-hdr .base { font-size: 10px; color: var(--muted); letter-spacing: 3px; margin-top: 10px; }
+    .rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(45,122,90,.07); max-width: 1300px; margin: 0 auto; }
+    @media(max-width:768px){ .rev-grid { grid-template-columns: 1fr; } }
+    .rev { background: var(--dark2); padding: 54px 44px; position: relative; transition: background .35s; }
+    .rev::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(45,122,90,.18), transparent); }
+    .rev:hover { background: #0a1210; }
+    .rev-q { font-family: 'Cormorant Garamond', serif; font-size: 76px; color: var(--green); opacity: .1; line-height: .6; margin-bottom: 16px; }
+    .rev-txt { font-size: 13px; color: rgba(244,248,245,.4); line-height: 2.1; font-style: italic; font-weight: 300; margin-bottom: 30px; }
+    .rev-ft { display: flex; justify-content: space-between; align-items: flex-end; }
+    .rev-author { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--cream); font-weight: 400; }
+    .rev-author span { display: block; font-family: 'Montserrat', sans-serif; font-weight: 300; color: var(--muted); font-size: 9px; margin-top: 4px; letter-spacing: 1px; font-style: normal; }
+    .rev-stars { color: var(--grn2); font-size: 11px; letter-spacing: 4px; }
+
+    /* CTA */
+    .cta { position: relative; text-align: center; padding: 170px 7%; overflow: hidden; }
+    .cta-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1800&q=80') center/cover no-repeat; }
+    .cta-ov { position: absolute; inset: 0; background: rgba(4,5,5,.94); }
+    .cta-inner { position: relative; z-index: 1; max-width: 540px; margin: 0 auto; }
+    .cta-inner .pre { font-size: 8px; letter-spacing: 6px; text-transform: uppercase; color: var(--grn2); opacity: .7; margin-bottom: 22px; }
+    .cta-inner h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(50px, 9vw, 104px); font-weight: 300; line-height: .88; margin-bottom: 26px; }
+    .cta-inner h2 em { font-style: italic; color: var(--green); display: block; }
+    .cta-inner p { font-size: 12px; color: var(--muted); line-height: 2.2; margin-bottom: 52px; font-weight: 300; }
+    .btn-wa { display: inline-flex; align-items: center; gap: 14px; background: #25D366; color: #fff; text-decoration: none; padding: 18px 48px; font-size: 9px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; transition: all .3s; }
+    .btn-wa:hover { background: #1ebe5d; transform: translateY(-3px); box-shadow: 0 16px 40px rgba(37,211,102,.3); }
+    .btn-wa svg { width: 20px; height: 20px; fill: white; }
+
+    /* HOURS */
+    .hours { background: var(--dark2); padding: 150px 7%; }
+    .hours-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+    @media(max-width:900px){ .hours-inner { grid-template-columns: 1fr; gap: 56px; } .hours { padding: 90px 5%; } }
+    .hours h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 4vw, 58px); font-weight: 300; margin-bottom: 26px; }
+    .hours h2 em { font-style: italic; color: var(--green); }
+    .hours p { font-size: 12px; color: var(--muted); line-height: 2.3; font-weight: 300; margin-bottom: 34px; }
+    .c-items { display: flex; flex-direction: column; gap: 15px; }
+    .c-item { display: flex; align-items: center; gap: 13px; font-size: 12px; color: var(--muted); }
+    .h-row { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid rgba(45,122,90,.07); transition: all .25s; }
+    .h-row:hover { padding-left: 12px; border-bottom-color: rgba(45,122,90,.2); }
+    .h-row:last-child { border-bottom: none; }
+    .h-day { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--cream); }
+    .h-time { font-size: 11px; color: var(--muted); font-weight: 300; }
+
+    /* SOCIAL */
+    .social { background: var(--black); padding: 90px 7%; text-align: center; border-top: 1px solid rgba(45,122,90,.06); }
+    .social h3 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; margin-bottom: 44px; }
+    .social h3 em { color: var(--green); font-style: italic; }
+    .s-icons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .s-icon { display: flex; align-items: center; gap: 10px; padding: 13px 30px; text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; border: 1px solid; transition: all .3s; }
+    .s-icon svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .s-icon.ig { border-color: rgba(240,98,146,.22); color: #f06292; }
+    .s-icon.ig:hover { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; border-color:transparent; transform:translateY(-3px); }
+    .s-icon.fb { border-color: rgba(24,119,242,.22); color: #6fa0f5; }
+    .s-icon.fb:hover { background: #1877f2; color:#fff; border-color:transparent; transform:translateY(-3px); }
+    .s-icon.wa { border-color: rgba(37,211,102,.22); color: #4dde8a; }
+    .s-icon.wa:hover { background: #25D366; color:#fff; border-color:transparent; transform:translateY(-3px); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid rgba(45,122,90,.06); padding: 76px 7% 42px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 66px; max-width: 1300px; margin: 0 auto 56px; }
+    @media(max-width:768px){ .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; } }
+    .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 16px; }
+    .f-logo em { color: var(--green); font-style: italic; }
+    .f-brand p { font-size: 11px; color: rgba(244,248,245,.16); line-height: 2.1; margin-bottom: 28px; }
+    .f-soc { display: flex; gap: 10px; }
+    .f-soc a { width: 38px; height: 38px; border: 1px solid rgba(244,248,245,.07); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all .3s; }
+    .f-soc a:hover { border-color: var(--green); background: rgba(45,122,90,.05); }
+    .f-soc svg { width: 13px; height: 13px; fill: rgba(244,248,245,.2); transition: fill .3s; }
+    .f-soc a:hover svg { fill: var(--grn2); }
+    footer h5 { font-size: 8px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--grn2); margin-bottom: 22px; opacity: .8; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    footer ul a { font-size: 12px; color: rgba(244,248,245,.18); text-decoration: none; transition: color .25s; }
+    footer ul a:hover { color: var(--grn2); }
+    .footer-bottom { border-top: 1px solid rgba(45,122,90,.06); padding-top: 28px; display: flex; justify-content: space-between; max-width: 1300px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 10px; color: rgba(244,248,245,.12); }
+
+    /* WA FLOAT */
+    .wa-float { position: fixed; bottom: 30px; right: 30px; width: 64px; height: 64px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(37,211,102,.42); z-index: 400; text-decoration: none; transition: transform .3s; }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 27px; height: 27px; fill: white; }
+    .wa-pulse { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: #25D366; opacity: .35; animation: pulse 2.4s ease-out infinite; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)} }
+    @keyframes marquee { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
+    @keyframes pulse { 0%{transform:scale(1);opacity:.35}100%{transform:scale(2);opacity:0} }
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+    .reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .9s ease,transform .9s ease}
+    .reveal-r{opacity:0;transform:translateX(30px);transition:opacity .9s ease,transform .9s ease}
+    .reveal.v,.reveal-l.v,.reveal-r.v{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="logo">Bangkok <em>Kropper</em></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span>Bangkok · Thailand · 4.9 Stars</span></div>
+      <h1>
+        <span class="line1">Bangkok<br>Kropper</span>
+        <span class="line2">Premium Barbershop</span>
+      </h1>
+      <p class="hero-sub">Bangkok's finest barbershop experience. Precision cuts, classic shaves, and modern styles — crafted for the man who demands the best.</p>
+      <div class="hero-meta">
+        <span class="hero-stars">★★★★★</span>
+        <div class="hero-sep"></div>
+        <div class="hero-stat"><strong>4.9</strong>Rating</div>
+        <div class="hero-sep"></div>
+        <div class="hero-stat"><strong>640</strong>Reviews</div>
+        <div class="hero-sep"></div>
+        <div class="hero-stat"><strong>Bangkok</strong>Thailand</div>
+      </div>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-green">Book Appointment</a>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>4.9 Stars Google</span><span>640 Reviews</span><span>Bangkok Thailand</span><span>Premium Cuts</span><span>Classic Shaves</span><span>Expert Barbers</span><span>Bangkok Kropper</span><span>4.9 Stars Google</span><span>640 Reviews</span><span>Bangkok Thailand</span><span>Premium Cuts</span><span>Classic Shaves</span><span>Expert Barbers</span><span>Bangkok Kropper</span>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="reveal-l">
+        <p class="eyebrow">Our Story</p>
+        <h2>Where craft<br>meets <em>precision.</em></h2>
+        <p>Bangkok Kropper is more than a barbershop — it's a destination. Built on a foundation of skill, attention to detail, and a passion for the craft of barbering.</p>
+        <p>With 640 Google reviews and a 4.9-star rating, our work speaks for itself. Every client leaves looking and feeling their absolute best.</p>
+        <div class="green-line"></div>
+        <a href="#contact" class="btn-green">Book Now</a>
+        <div class="perks">
+          <div class="perk"><span class="perk-icon">✂️</span><h4>Expert Cuts</h4><p>Precision cuts tailored to your face shape and style</p></div>
+          <div class="perk"><span class="perk-icon">⭐</span><h4>4.9 on Google</h4><p>640 verified reviews from satisfied clients</p></div>
+          <div class="perk"><span class="perk-icon">🪒</span><h4>Classic Shaves</h4><p>Hot towel shaves and traditional grooming rituals</p></div>
+          <div class="perk"><span class="perk-icon">💎</span><h4>Premium Products</h4><p>Only the finest grooming products for your hair</p></div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=85" alt="Bangkok Kropper Barber"/>
+          <div class="about-frame"></div>
+          <div class="about-badge"><div class="n">4.9★</div><div class="l">640 reviews</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="sec-hdr reveal">
+      <p class="eyebrow">What We Do</p>
+      <h2>Our <em>Services</em></h2>
+      <p>Everything a gentleman needs, under one roof</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv reveal"><div class="srv-n">01</div><span class="srv-icon">✂️</span><h3>Haircut & Style</h3><div class="srv-div"></div><p>Precision haircuts customized to your face shape, lifestyle and personal style. Classic to contemporary.</p></div>
+      <div class="srv reveal"><div class="srv-n">02</div><span class="srv-icon">🪒</span><h3>Hot Towel Shave</h3><div class="srv-div"></div><p>The ultimate classic shave experience. Hot towel, premium cream, and a perfectly smooth finish.</p></div>
+      <div class="srv reveal"><div class="srv-n">03</div><span class="srv-icon">💈</span><h3>Beard Grooming</h3><div class="srv-div"></div><p>Beard trim, shape and styling. We'll craft the perfect look whether you're growing it out or keeping it sharp.</p></div>
+      <div class="srv reveal"><div class="srv-n">04</div><span class="srv-icon">🎨</span><h3>Hair Coloring</h3><div class="srv-div"></div><p>From natural color enhancement to bold statements. Expert color application with premium products.</p></div>
+      <div class="srv reveal"><div class="srv-n">05</div><span class="srv-icon">💆</span><h3>Scalp Treatment</h3><div class="srv-div"></div><p>Deep cleansing scalp massage and treatment to promote healthy hair growth and ultimate relaxation.</p></div>
+      <div class="srv reveal"><div class="srv-n">06</div><span class="srv-icon">👑</span><h3>Kropper Package</h3><div class="srv-div"></div><p>The full Bangkok Kropper experience — cut, shave, beard and scalp treatment. The complete gentleman's ritual.</p></div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="gal-hdr reveal">
+      <p class="eyebrow">Our Work</p>
+      <h2>Results that<br><em>speak</em></h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item g1"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=85" alt="Cut"/><div class="gal-ov"><span class="gal-lbl">Precision cut</span></div></div>
+      <div class="gal-item g2"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=85" alt="Shave"/><div class="gal-ov"><span class="gal-lbl">Hot towel shave</span></div></div>
+      <div class="gal-item g3"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=85" alt="Shop"/><div class="gal-ov"><span class="gal-lbl">The shop</span></div></div>
+      <div class="gal-item g4"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=85" alt="Beard"/><div class="gal-ov"><span class="gal-lbl">Beard styling</span></div></div>
+      <div class="gal-item g5"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=85" alt="Result"/><div class="gal-ov"><span class="gal-lbl">Final result</span></div></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="rev-hdr reveal">
+      <p class="eyebrow">Client Reviews</p>
+      <h2>What our<br><em>clients say</em></h2>
+      <div class="big">4.9</div>
+      <div class="stars">★★★★★</div>
+      <div class="base">640 verified Google reviews</div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="rev-q">"</div><p class="rev-txt">Best barbershop in Bangkok, hands down. I've tried so many places but Bangkok Kropper is on another level. The attention to detail is incredible and the atmosphere is perfect.</p><div class="rev-ft"><div class="rev-author">James T.<span>Bangkok · Google Maps</span></div><div class="rev-stars">★★★★★</div></div></div>
+      <div class="rev reveal"><div class="rev-q">"</div><p class="rev-txt">I travel to Bangkok regularly for work and this is always my first stop. The hot towel shave is outstanding. Professional, precise, and the results are consistently perfect.</p><div class="rev-ft"><div class="rev-author">Michael R.<span>Bangkok · Google Maps</span></div><div class="rev-stars">★★★★★</div></div></div>
+      <div class="rev reveal"><div class="rev-q">"</div><p class="rev-txt">The Kropper Package is worth every baht. I walked in looking rough and left looking like a million dollars. The team really knows what they're doing. My go-to from now on.</p><div class="rev-ft"><div class="rev-author">David K.<span>Bangkok · Google Maps</span></div><div class="rev-stars">★★★★★</div></div></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta-bg"></div>
+    <div class="cta-ov"></div>
+    <div class="cta-inner reveal">
+      <div class="pre">Book Your Visit</div>
+      <h2>Look your<br><em>best.</em></h2>
+      <p>Message us on WhatsApp to book your appointment. Limited slots available — secure yours today.</p>
+      <a href="https://wa.me/66929050509?text=Hi%20Bangkok%20Kropper%2C%20I'd%20like%20to%20book%20an%20appointment" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <section class="hours" id="contact">
+    <div class="hours-inner">
+      <div class="reveal">
+        <p class="eyebrow">Visit Us</p>
+        <h2>Hours &<br><em>Contact</em></h2>
+        <p>We recommend booking in advance to secure your preferred time slot. Walk-ins welcome based on availability.</p>
+        <div class="c-items">
+          <div class="c-item">📍 <span>Bangkok, Thailand</span></div>
+          <div class="c-item">📱 <span>+66 92 905 0509</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="h-row"><span class="h-day">Monday</span><span class="h-time">10:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Tuesday</span><span class="h-time">10:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Wednesday</span><span class="h-time">10:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Thursday</span><span class="h-time">10:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Friday</span><span class="h-time">10:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">09:00 — 20:00</span></div>
+        <div class="h-row"><span class="h-day">Sunday</span><span class="h-time">10:00 — 18:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="social">
+    <h3>Follow us on <em>social</em></h3>
+    <div class="s-icons">
+      <a href="#" class="s-icon ig"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></a>
+      <a href="#" class="s-icon fb"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></a>
+      <a href="https://wa.me/66929050509" class="s-icon wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-logo">Bangkok <em>Kropper</em></div>
+        <p>Premium barbershop in Bangkok, Thailand. 4.9★ · 640 verified Google reviews.</p>
+        <div class="f-soc">
+          <a href="#"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="https://wa.me/66929050509"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Haircut & Style</a></li>
+          <li><a href="#services">Hot Towel Shave</a></li>
+          <li><a href="#services">Beard Grooming</a></li>
+          <li><a href="#services">Hair Coloring</a></li>
+          <li><a href="#services">Kropper Package</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Info</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Hours</a></li>
+          <li><a href="https://wa.me/66929050509">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Bangkok Kropper Barber · Bangkok, Thailand</p>
+      <p style="color:rgba(45,122,90,.22)">★★★★★ 4.9 · 640 Google Reviews</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/66929050509?text=Hi%20Bangkok%20Kropper%2C%20I'd%20like%20to%20book%20an%20appointment" class="wa-float">
+    <div class="wa-pulse"></div>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    window.addEventListener('scroll',()=>{ document.getElementById('nav').classList.toggle('scrolled',window.scrollY>70); });
+    const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('v');}),{threshold:0.08});
+    document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>
